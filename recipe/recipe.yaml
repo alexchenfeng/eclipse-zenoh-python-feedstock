@@ -1,0 +1,43 @@
+context:
+  version: 1.9.0
+  build_number: '0'
+
+package:
+  name: eclipse-zenoh-python
+  version: ${{ version }}
+
+source:
+- url: https://pypi.org/packages/source/e/eclipse-zenoh/eclipse_zenoh-${{ version }}.tar.gz
+  sha256: b0477ab431132ebfe1096eccac13ea0066d50d1528d726c8872c00e0345070d1
+
+build:
+  number: ${{ build_number }}
+  script: ${{ PYTHON }} -m pip install .
+
+requirements:
+  build:
+  - rust
+  - ${{ compiler('c') }}
+  - ${{ compiler('cxx') }}
+  host:
+  - python
+  - maturin>1
+  - pip
+  run:
+  - python
+
+tests:
+- python:
+    imports:
+    - eclipse_zenoh
+    pip_check: true
+
+about:
+  summary: The Zenoh Python API
+  description: "The Eclipse Zenoh: Zero Overhead Pub/sub, Store/Query and Compute. Python binding based on the main Zenoh implementation written in Rust."
+  license: Apache-2.0 OR EPL-2.0
+  license_file:
+  - LICENSE
+  - NOTICE.md
+  repository: https://github.com/eclipse-zenoh/zenoh-python
+  documentation: https://readthedocs.org/projects/zenoh-python/
